@@ -84,6 +84,7 @@ jobs:
       - name: Sin restos de la plantilla
         run: |
           test ! -e i18n && test ! -e tools/init.mjs
-          ! grep -q "template:start" README.md
+          ! grep -rq "template:start\|lang:start" README.md docs/GUIDE.md
+          test ! -e README.en.md && test ! -e docs/GUIDE.en.md
           ! grep -q ">>> template" .github/workflows/ci.yml
   # <<< template

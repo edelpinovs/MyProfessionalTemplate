@@ -1,6 +1,36 @@
-# Professional template
+<!-- lang:start -->
 
-Next.js + TypeScript with linting, formatting, tests, CI and Conventional Commits ready from the first commit.
+[Español](README.md) · **English**
+
+<!-- lang:end -->
+
+# MyProfessionalTemplate
+
+Professional template: Next.js + TypeScript with linting, formatting, tests, CI and Conventional Commits ready from the first commit. **Bilingual:** each project starts in Spanish or English, depending on the client and the market.
+
+<!-- template:start -->
+
+## Create a project from the template
+
+1. On GitHub: **Use this template → Create a new repository**.
+2. Clone the new repo and install: `npm install`.
+3. Choose language and name:
+
+   ```bash
+   npm run init -- --lang es --name mi-proyecto                 # everything in Spanish, app in es and en
+   npm run init -- --lang en --name my-project                  # everything in English, app in en and es
+   npm run init -- --lang en --locales en --name my-project     # app only in English
+   ```
+
+   | Option      | What it does                                                                                                                      |
+   | ----------- | --------------------------------------------------------------------------------------------------------------------------------- |
+   | `--lang`    | Project language: README, guides, issue and PR templates, labels, board and commit descriptions. Also the app's default language. |
+   | `--locales` | App languages (default `es,en`). The first one is `--lang`.                                                                       |
+   | `--name`    | Package name and app title.                                                                                                       |
+
+   The script keeps only the chosen language, deletes the `i18n/` folder and then deletes itself. Then: `npm run check`, the first commit (`chore: initialize the project`) and the [getting started](#getting-started) steps.
+
+<!-- template:end -->
 
 ## What's included
 
@@ -22,6 +52,8 @@ Next.js + TypeScript with linting, formatting, tests, CI and Conventional Commit
 Requires Node 24 (see `.nvmrc`; works from 22.12), Python 3 and the [GitHub CLI](https://cli.github.com/) for the scripts in `tools/github/`.
 
 ## Getting started
+
+The [usage guide](docs/GUIDE.en.md) explains each step in more detail.
 
 1. `npm install`, then `npm run dev`.
 2. Adjust the modules in `tools/github/labels.json` (`module:...` labels).
@@ -47,7 +79,7 @@ src/i18n/         App languages, locale detection and dictionaries
 src/lib/          Reusable logic, with its *.test.ts tests next to it
 src/proxy.ts      Redirects / to the browser's language
 tools/github/     Repo and board setup scripts
-docs/             Decisions and ADRs
+docs/             Usage guide, decisions and ADRs
 .github/          CI, Dependabot, issue and PR templates, CODEOWNERS
 ```
 
