@@ -1,3 +1,9 @@
+<!-- lang:start -->
+
+**Español** · [English](README.en.md)
+
+<!-- lang:end -->
+
 # MyProfessionalTemplate
 
 Plantilla profesional: Next.js + TypeScript con lint, formato, pruebas, CI y Conventional Commits listos desde el primer commit. **Bilingüe:** cada proyecto nace en español o en inglés según el cliente y el mercado.
@@ -27,6 +33,8 @@ Plantilla profesional: Next.js + TypeScript con lint, formato, pruebas, CI y Con
 <!-- template:end -->
 
 ## Primeros pasos
+
+La [guía de uso](docs/GUIDE.md) explica cada paso con más detalle.
 
 1. `npm install`, luego `npm run dev`.
 2. Ajusta los módulos en `tools/github/labels.json` (etiquetas `módulo:...`).
@@ -71,7 +79,7 @@ src/i18n/         Idiomas de la app, detección del idioma y diccionarios
 src/lib/          Lógica reutilizable, con sus pruebas *.test.ts al lado
 src/proxy.ts      Redirige / al idioma del navegador
 tools/github/     Scripts de configuración del repo y del tablero
-docs/             Decisiones y ADR
+docs/             Guía de uso, decisiones y ADR
 .github/          CI, Dependabot, plantillas de issue y PR, CODEOWNERS
 ```
 

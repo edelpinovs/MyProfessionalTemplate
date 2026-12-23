@@ -96,13 +96,24 @@ for (const file of readdirSync(at("src/i18n/dictionaries"))) {
   }
 }
 
-// 3. Docs: drop the template-only section, set the title and today's date.
-let readme = read("README.md").replace(
-  /<!-- template:start -->[\s\S]*?<!-- template:end -->\n*/,
-  "",
-);
-if (name) readme = readme.replace(/^# .*$/m, `# ${name}`);
-write("README.md", readme);
+// 3. Docs: the template shows README and the guide in both languages
+// (README.md + README.en.md); the project keeps only its own, without the
+// language switcher or the template-only section.
+const PAIRED = ["README.md", "docs/GUIDE.md"];
+for (const path of PAIRED) {
+  const english = path.replace(/\.md$/, ".en.md");
+  if (lang === "en") cpSync(at(english), at(path));
+  rmSync(at(english), { force: true });
+  let text = read(path)
+    .replace(/<!-- lang:start -->[\s\S]*?<!-- lang:end -->\n*/, "")
+    .replace(/<!-- template:start -->[\s\S]*?<!-- template:end -->\n*/, "");
+  for (const p of PAIRED) {
+    const base = p.split("/").pop();
+    text = text.replaceAll(base.replace(/\.md$/, ".en.md"), base);
+  }
+  write(path, text);
+}
+if (name) write("README.md", read("README.md").replace(/^# .*$/m, `# ${name}`));
 const today = new Date().toISOString().slice(0, 10);
 for (const path of ["docs/DECISIONS.md", "docs/adr/0001-stack.md"]) {
   write(path, read(path).replace(/AAAA-MM-DD|YYYY-MM-DD/g, today));
