@@ -4,7 +4,8 @@ const config = {
   extends: ["@commitlint/config-conventional"],
   rules: {
     "header-max-length": [2, "always", 100],
-    // Los commits de Dependabot traen líneas largas en el cuerpo.
+    // Dependabot writes "chore(deps): Bump ..." with a capital letter and long body lines.
+    "subject-case": [0],
     "body-max-line-length": [0],
     "footer-max-line-length": [0],
   },
