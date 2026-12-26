@@ -56,6 +56,7 @@ Plantilla profesional: Next.js + TypeScript con lint, formato, pruebas, CI y Con
 | Todo junto   | Lo mismo que corre la CI                                                                       | `npm run check`                     |
 | Commits      | Husky + commitlint (Conventional Commits) y lint-staged antes de cada commit                   | automático                          |
 | CI           | GitHub Actions: calidad en cada PR y en `main`; título y commits del PR validados              | automático                          |
+| Vercel       | Al fusionar un PR se borran sus vistas previas (necesita el secreto `VERCEL_TOKEN`)            | automático                          |
 | Dependencias | Dependabot mensual (npm y Actions), menores agrupadas, mayores a mano                          | automático                          |
 | Gestión      | Plantillas de issue (historia, tarea, defecto) y de PR, CODEOWNERS, etiquetas y tablero kanban | `tools/github/`                     |
 | Agentes      | `AGENTS.md` con las reglas para Claude Code, Codex, Copilot o Cursor                           | —                                   |
