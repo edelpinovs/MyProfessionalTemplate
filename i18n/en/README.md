@@ -15,6 +15,7 @@ Next.js + TypeScript with linting, formatting, tests, CI and Conventional Commit
 | All at once  | The same checks CI runs                                                                            | `npm run check`                     |
 | Commits      | Husky + commitlint (Conventional Commits) and lint-staged before every commit                      | automatic                           |
 | CI           | GitHub Actions: quality on every PR and on `main`; PR title and commits validated                  | automatic                           |
+| Vercel       | Merging a PR deletes its preview deployments (needs the `VERCEL_TOKEN` secret)                     | automatic                           |
 | Dependencies | Monthly Dependabot (npm and Actions), minor updates grouped, majors by hand                        | automatic                           |
 | Planning     | Issue templates (story, task, bug) and PR template, CODEOWNERS, labels and a kanban board          | `tools/github/`                     |
 | Agents       | `AGENTS.md` with the rules for Claude Code, Codex, Copilot or Cursor                               | —                                   |
