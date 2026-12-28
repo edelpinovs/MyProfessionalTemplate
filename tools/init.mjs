@@ -6,8 +6,10 @@
 //            commit descriptions. Also the app's default locale.
 // --locales  App locales, comma-separated (default: both). --lang goes first.
 // --name     package.json name and app title.
+// --owner    Copyright holder in LICENSE (default: git config user.name).
 //
 // Keeps only the chosen language, deletes i18n/ and then deletes itself.
+// The template is MIT; the new project starts as "all rights reserved".
 import { execFileSync } from "node:child_process";
 import { cpSync, existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -30,6 +32,7 @@ const { values } = parseArgs({
     lang: { type: "string" },
     locales: { type: "string" },
     name: { type: "string" },
+    owner: { type: "string" },
   },
 });
 
@@ -117,20 +120,53 @@ write(
 // 5. package.json and lockfile.
 const pkg = JSON.parse(read("package.json"));
 delete pkg.scripts.init;
+pkg.license = "UNLICENSED";
 if (name) pkg.name = name;
 pkg.description =
   lang === "es"
     ? "Proyecto creado desde la plantilla profesional."
     : "Project created from the professional template.";
 write("package.json", `${JSON.stringify(pkg, null, 2)}\n`);
-if (name) {
-  const lock = JSON.parse(read("package-lock.json"));
-  lock.name = name;
-  if (lock.packages?.[""]) lock.packages[""].name = name;
-  write("package-lock.json", `${JSON.stringify(lock, null, 2)}\n`);
+const lock = JSON.parse(read("package-lock.json"));
+if (name) lock.name = name;
+if (lock.packages?.[""]) {
+  if (name) lock.packages[""].name = name;
+  lock.packages[""].license = pkg.license;
 }
+write("package-lock.json", `${JSON.stringify(lock, null, 2)}\n`);
 
-// 6. Remove this script and format what changed.
+// 6. License: the template's MIT license is not the project's. A new project
+// starts as "all rights reserved" until its owner picks another license.
+let owner = values.owner?.trim();
+if (!owner) {
+  try {
+    owner = execFileSync("git", ["config", "user.name"], { cwd: root, encoding: "utf8" }).trim();
+  } catch {
+    owner = "";
+  }
+}
+const holder = owner || (lang === "es" ? "el titular del proyecto" : "the project owner");
+const year = new Date().getFullYear();
+write(
+  "LICENSE",
+  lang === "es"
+    ? `Copyright (c) ${year} ${holder}. Todos los derechos reservados.
+
+No se concede ninguna licencia para copiar, modificar, distribuir ni usar este
+software, en todo o en parte, sin permiso previo y por escrito del titular.
+
+Las dependencias de terceros conservan sus propias licencias.
+`
+    : `Copyright (c) ${year} ${holder}. All rights reserved.
+
+No license is granted to copy, modify, distribute or use this software, in
+whole or in part, without the owner's prior written permission.
+
+Third-party dependencies keep their own licenses.
+`,
+);
+
+// 7. Remove this script and format what changed.
 rmSync(fileURLToPath(import.meta.url));
 execFileSync(
   process.execPath,
